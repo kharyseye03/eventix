@@ -3,11 +3,16 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/screens/otp_screen.dart';
 import '../../features/auth/presentation/screens/phone_login_screen.dart';
+import '../../features/booking/presentation/screens/checkout_screen.dart';
+import '../../features/booking/presentation/screens/my_tickets_screen.dart';
+import '../../features/booking/presentation/screens/ticket_screen.dart';
+import '../../features/booking/presentation/screens/ticket_selection_screen.dart';
 import '../../features/events/presentation/screens/event_detail_screen.dart';
+import '../../features/events/presentation/screens/favorites_screen.dart';
 import '../../features/events/presentation/screens/home_screen.dart';
 import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../../shared/widgets/app_bottom_nav.dart';
-import '../../shared/widgets/coming_soon_screen.dart';
+import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../constants/constants.dart';
 
 /// Chemins de toutes les routes de l'app.
@@ -25,6 +30,13 @@ abstract final class AppRoutes {
   // Au-dessus des onglets (sans barre du bas)
   static const String eventDetail = '/event/:id';
   static String event(String id) => '/event/$id';
+  static const String ticketSelection = '/event/:id/tickets';
+  static String ticketSelectionFor(String id) => '/event/$id/tickets';
+  static const String checkout = '/event/:id/checkout';
+  static String checkoutFor(String id, String ticketId, int quantity) =>
+      '/event/$id/checkout?ticket=$ticketId&qty=$quantity';
+  static const String ticket = '/ticket/:ref';
+  static String ticketFor(String reference) => '/ticket/$reference';
 }
 
 final GoRouter appRouter = GoRouter(
@@ -68,18 +80,9 @@ final GoRouter appRouter = GoRouter(
       ),
       branches: [
         _tab(AppRoutes.home, const HomeScreen()),
-        _tab(
-          AppRoutes.favorites,
-          const ComingSoonScreen(title: AppStrings.tabFavorites),
-        ),
-        _tab(
-          AppRoutes.tickets,
-          const ComingSoonScreen(title: AppStrings.tabTickets),
-        ),
-        _tab(
-          AppRoutes.profile,
-          const ComingSoonScreen(title: AppStrings.tabProfile),
-        ),
+        _tab(AppRoutes.favorites, const FavoritesScreen()),
+        _tab(AppRoutes.tickets, const MyTicketsScreen()),
+        _tab(AppRoutes.profile, const ProfileScreen()),
       ],
     ),
     GoRoute(
@@ -88,6 +91,34 @@ final GoRouter appRouter = GoRouter(
         context,
         state,
         EventDetailScreen(eventId: state.pathParameters['id']!),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.ticketSelection,
+      pageBuilder: (context, state) => _fadePage(
+        context,
+        state,
+        TicketSelectionScreen(eventId: state.pathParameters['id']!),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.checkout,
+      pageBuilder: (context, state) => _fadePage(
+        context,
+        state,
+        CheckoutScreen(
+          eventId: state.pathParameters['id']!,
+          ticketId: state.uri.queryParameters['ticket'] ?? '',
+          quantity: int.tryParse(state.uri.queryParameters['qty'] ?? '') ?? 0,
+        ),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.ticket,
+      pageBuilder: (context, state) => _fadePage(
+        context,
+        state,
+        TicketScreen(reference: state.pathParameters['ref']!),
       ),
     ),
   ],

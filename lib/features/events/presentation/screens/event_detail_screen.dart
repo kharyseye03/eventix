@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
-
+import 'package:go_router/go_router.dart';
 import '../../../../core/constants/constants.dart';
+import '../../../../core/router/app_router.dart';
 import '../../../../shared/formatters/date_formatter.dart';
 import '../../../../shared/formatters/price_formatter.dart';
 import '../../../../shared/widgets/accent_icon_box.dart';
-import '../../../../shared/widgets/app_back_button.dart';
+import '../../../../shared/widgets/app_top_bar.dart';
+import '../../../../shared/widgets/bottom_action_bar.dart';
 import '../../../../shared/widgets/fade_slide_in.dart';
+import '../../../../shared/widgets/not_found_screen.dart';
 import '../../data/events_mock.dart';
 import '../../data/models/event.dart';
 import '../widgets/favorite_button.dart';
@@ -20,24 +23,7 @@ class EventDetailScreen extends StatelessWidget {
     final event = findEventById(eventId);
     // Lien vers un id inconnu (ancien lien, événement supprimé…)
     if (event == null) {
-      return const Scaffold(
-        body: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: EdgeInsets.all(AppDimens.spaceM),
-                child: AppBackButton(),
-              ),
-              Expanded(
-                child: Center(
-                  child: Text(AppStrings.eventNotFound, style: AppTextStyles.body),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
+      return const NotFoundScreen(message: AppStrings.eventNotFound);
     }
 
     return Scaffold(
@@ -56,7 +42,8 @@ class EventDetailScreen extends StatelessWidget {
                 children: [
                   FadeSlideIn(
                     child: Text(
-                      '${event.category.singular} · ${event.genre}'.toUpperCase(),
+                      '${event.category.singular} · ${event.genre}'
+                          .toUpperCase(),
                       style: AppTextStyles.eyebrow,
                     ),
                   ),
@@ -116,18 +103,12 @@ class _Header extends StatelessWidget {
         ),
         SafeArea(
           minimum: const EdgeInsets.all(AppDimens.spaceM),
-          child: Row(
-            children: [
-              const AppBackButton(),
-              const Expanded(
-                child: Text(
-                  AppStrings.eventScreenTitle,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.label,
-                ),
-              ),
-              FavoriteButton(eventId: event.id, size: AppDimens.topBarButton),
-            ],
+          child: AppTopBar(
+            title: AppStrings.eventScreenTitle,
+            trailing: FavoriteButton(
+              eventId: event.id,
+              size: AppDimens.topBarButton,
+            ),
           ),
         ),
       ],
@@ -199,54 +180,25 @@ class _BottomBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final price = event.priceFrom;
 
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.background,
-        border: Border(
-          top: BorderSide(
-            color: AppColors.divider,
-            width: AppDimens.borderWidth,
-          ),
+    if (price == null) {
+      return const BottomActionBar(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(AppStrings.freeEntry, style: AppTextStyles.title),
+            SizedBox(height: AppDimens.spaceXs),
+            Text(AppStrings.noTicketNeeded, style: AppTextStyles.caption),
+          ],
         ),
-      ),
-      child: SafeArea(
-        top: false,
-        minimum: const EdgeInsets.all(AppDimens.screenPadding),
-        child: price == null
-            ? const Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(AppStrings.freeEntry, style: AppTextStyles.title),
-                  SizedBox(height: AppDimens.spaceXs),
-                  Text(AppStrings.noTicketNeeded, style: AppTextStyles.caption),
-                ],
-              )
-            : Row(
-                children: [
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        AppStrings.priceFromLabel,
-                        style: AppTextStyles.caption,
-                      ),
-                      const SizedBox(height: AppDimens.spaceXs),
-                      Text(formatPrice(price), style: AppTextStyles.title),
-                    ],
-                  ),
-                  const SizedBox(width: AppDimens.spaceL),
-                  Expanded(
-                    child: FilledButton(
-                      // shortcut: l'écran de choix des billets n'existe pas encore, à brancher dessus
-                      onPressed: () {},
-                      child: const Text(AppStrings.chooseTickets),
-                    ),
-                  ),
-                ],
-              ),
-      ),
+      );
+    }
+
+    return PriceActionBar(
+      caption: AppStrings.priceFromLabel,
+      price: formatPrice(price),
+      actionLabel: AppStrings.chooseTickets,
+      onAction: () => context.push(AppRoutes.ticketSelectionFor(event.id)),
     );
   }
 }

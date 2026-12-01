@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/constants/constants.dart';
-import '../../../../shared/formatters/senegal_phone_formatter.dart';
-import '../../../../shared/widgets/accent_icon_box.dart';
+import '../../core/constants/constants.dart';
+import '../formatters/senegal_phone_formatter.dart';
 
 /// Champ numéro de téléphone avec l'indicatif du Sénégal devant.
 class PhoneField extends StatelessWidget {
-  const PhoneField({super.key, required this.onChanged});
+  const PhoneField({super.key, required this.onChanged, this.simple = false});
 
   /// Reçoit les chiffres seuls, sans espaces.
   final ValueChanged<String> onChanged;
+
+  /// Indicatif seul, sans drapeau (champ du paiement sur la maquette).
+  final bool simple;
 
   @override
   Widget build(BuildContext context) {
@@ -19,28 +21,24 @@ class PhoneField extends StatelessWidget {
       inputFormatters: [SenegalPhoneFormatter()],
       style: AppTextStyles.input,
       onChanged: (text) => onChanged(text.replaceAll(' ', '')),
-      decoration: const InputDecoration(
+      decoration: InputDecoration(
         hintText: AppStrings.phoneHint,
         // shortcut: indicatif fixé au Sénégal, sans sélecteur de pays, à remplacer si d'autres pays arrivent
         prefixIcon: Padding(
-          padding: EdgeInsets.only(
-            left: AppDimens.spaceM,
-            right: AppDimens.spaceM,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: AppDimens.spaceM),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(AppStrings.senegalFlag, style: AppTextStyles.input),
-              SizedBox(width: AppDimens.spaceS),
-              Text(AppStrings.senegalDialCode, style: AppTextStyles.input),
-              SizedBox(width: AppDimens.spaceS),
-              AccentIconBox(
-                icon: Icons.expand_more_rounded,
-                size: AppDimens.iconBoxSmall,
-                iconSize: AppDimens.iconSizeSmall,
+              if (!simple) ...[
+                const Text(AppStrings.senegalFlag, style: AppTextStyles.input),
+                const SizedBox(width: AppDimens.spaceS),
+              ],
+              const Text(
+                AppStrings.senegalDialCode,
+                style: AppTextStyles.input,
               ),
-              SizedBox(width: AppDimens.spaceM),
-              SizedBox(
+              const SizedBox(width: AppDimens.spaceM),
+              const SizedBox(
                 height: AppDimens.dividerHeight,
                 child: VerticalDivider(
                   width: AppDimens.borderWidth,

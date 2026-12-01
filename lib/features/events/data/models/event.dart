@@ -26,7 +26,7 @@ class Event {
     required this.image,
     required this.tagline,
     required this.description,
-    this.priceFrom,
+    this.ticketTypes = const [],
     this.featured = false,
   });
 
@@ -47,9 +47,31 @@ class Event {
   final String tagline;
   final String description;
 
-  /// Prix du billet le moins cher en F CFA, null si l'entrée est gratuite.
-  final int? priceFrom;
+  /// Billets en vente, du moins cher au plus cher. Vide = entrée gratuite.
+  final List<TicketType> ticketTypes;
 
   /// Mis en avant dans « À ne pas manquer ».
   final bool featured;
+
+  /// Prix du billet le moins cher en F CFA, null si l'entrée est gratuite.
+  int? get priceFrom => ticketTypes.isEmpty ? null : ticketTypes.first.price;
 }
+
+class TicketType {
+  const TicketType({
+    required this.id,
+    required this.name,
+    required this.description,
+    required this.price,
+  });
+
+  final String id;
+  final String name;
+  final String description;
+
+  /// En F CFA.
+  final int price;
+}
+
+// shortcut: plafond fixe pour tous les événements, à remplacer par la limite renvoyée par l'API
+const int maxTicketsPerOrder = 10;

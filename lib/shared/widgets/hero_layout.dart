@@ -4,89 +4,89 @@ import '../../core/constants/constants.dart';
 import 'app_logo.dart';
 
 /// Mise en page commune à l'onboarding et à la connexion :
-/// photo fondue en haut avec le logo, contenu dessous, bouton en bas.
+/// texte et bouton groupés en bas, la photo remplit toute la hauteur restante.
 class HeroLayout extends StatelessWidget {
   const HeroLayout({
     super.key,
     required this.image,
-    required this.heroFraction,
     required this.content,
     required this.action,
   });
 
+  /// Photo haute, coupée en bas à l'endroit où le texte commence.
   final String image;
-
-  /// Part de la hauteur de la photo à afficher (0 à 1).
-  final double heroFraction;
   final Widget content;
   final Widget action;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: LayoutBuilder(
-        builder: (context, constraints) => SingleChildScrollView(
-          // Défile seulement si l'écran est trop petit, le texte agrandi ou le clavier ouvert
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight),
-            child: IntrinsicHeight(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _hero(),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppDimens.screenPadding,
-                    ),
-                    child: content,
+      body: CustomScrollView(
+        slivers: [
+          // Remplit l'écran ; défile seulement si le contenu ne tient pas (petit écran, clavier)
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: _Hero(image: image)),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppDimens.screenPadding,
                   ),
-                  // L'espace restant est partagé 2/3 au-dessus du bouton, 1/3 en dessous :
-                  // le bouton reste bas sans laisser un grand vide sous le texte
-                  const Spacer(flex: 2),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppDimens.screenPadding,
-                      AppDimens.spaceL,
-                      AppDimens.screenPadding,
-                      0,
-                    ),
-                    child: action,
+                  child: content,
+                ),
+                const SizedBox(height: AppDimens.spaceL),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppDimens.screenPadding,
                   ),
-                  const Spacer(),
-                  const SafeArea(
-                    top: false,
-                    child: SizedBox(height: AppDimens.spaceM),
-                  ),
-                ],
-              ),
+                  child: action,
+                ),
+                const SafeArea(
+                  top: false,
+                  child: SizedBox(height: AppDimens.spaceM),
+                ),
+              ],
             ),
           ),
-        ),
+        ],
       ),
     );
   }
+}
 
-  Widget _hero() {
+/// Photo calée en bas : sur un écran plus haut, on voit davantage le haut de la salle
+/// au lieu d'un vide entre le texte et le bouton.
+class _Hero extends StatelessWidget {
+  const _Hero({required this.image});
+
+  final String image;
+
+  @override
+  Widget build(BuildContext context) {
     return Stack(
       children: [
-        AspectRatio(
-          aspectRatio: AppDimens.heroImageAspect / heroFraction,
+        Positioned.fill(
           child: Container(
             foregroundDecoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                stops: [0.7, 1],
+                stops: [0.85, 1],
                 colors: [Colors.transparent, AppColors.background],
               ),
             ),
             child: Image.asset(
               image,
               fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
+              alignment: Alignment.bottomCenter,
             ),
           ),
         ),
+        // Seul enfant non positionné : fixe la hauteur minimale de la photo,
+        // sans quoi elle prendrait sa taille naturelle et pousserait le texte hors écran
+        const SizedBox(height: AppDimens.heroMinHeight, width: double.infinity),
         const SafeArea(
           minimum: EdgeInsets.fromLTRB(
             AppDimens.screenPadding,

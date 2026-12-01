@@ -47,7 +47,7 @@ abstract final class AppStrings {
   static const String categoryShow = 'Spectacle';
   static const String featuredTitle = 'À ne pas manquer';
   static const String upcomingTitle = 'Ça se passe bientôt';
-  static const String seeAll = 'Tout voir';
+  static const String seeAll = 'Voir tout';
   static const String book = 'Réserver';
   static const String addToFavorites = 'Ajouter aux favoris';
   static const String removeFromFavorites = 'Retirer des favoris';
@@ -60,12 +60,97 @@ abstract final class AppStrings {
   static const String chooseTickets = 'Choisir mes billets';
   static const String noTicketNeeded = 'Aucun billet nécessaire';
 
+  // Choix des billets
+  static const String ticketsTitle = 'Vos billets';
+  static const String stepTickets = 'Billets';
+  static const String stepPayment = 'Paiement';
+  static const String ticketsHeadline = 'À chacun son expérience.';
+  static const String ticketsSubtitle =
+      'Choisissez votre billet et votre quantité.';
+  static const String ticketAvailable = 'Disponible';
+  static String ticketsSelected(int count) =>
+      '$count billet${_s(count)} sélectionné${_s(count)}';
+  static String ticketsExclFees(int count) =>
+      '$count billet${_s(count)} · hors frais';
+  static const String continueLabel = 'Continuer';
+  static const String removeTicket = 'Retirer un billet';
+  static const String addTicket = 'Ajouter un billet';
+  static String _s(int count) => count > 1 ? 's' : '';
+
+  // Paiement
+  static const String checkoutTitle = 'Votre réservation';
+  static const String checkoutHeadline = 'Encore un pas vers le live.';
+  static String ticketLine(int count, String name) => '$count × Billet $name';
+  static const String serviceFee = 'Frais de service';
+  static const String totalToPay = 'Total à payer';
+  static const String paymentQuestion = 'Comment souhaitez-vous payer ?';
+  static const String mobileMoney = 'Mobile Money';
+  static const String wave = 'Wave';
+  static const String paymentConfirmHint =
+      'Vous confirmerez le paiement dans votre application.';
+  static String pay(String price) => 'Payer $price';
+
+  // Billet
+  static const String ticketTitle = 'Votre billet';
+  static const String share = 'Partager';
+  static const String bookingConfirmed = 'RÉSERVATION CONFIRMÉE';
+  static const String dateLabel = 'DATE';
+  static const String timeLabel = 'HORAIRE';
+  static String ticketCount(int count) => '$count billet${_s(count)}';
+  static const String downloadTicket = 'Télécharger le billet';
+  static const String bookingNotFound = 'Réservation introuvable';
+
+  // Favoris
+  static const String favoritesTitle = 'Mes favoris';
+  static String favoritesSubtitle(int count) => switch (count) {
+    0 => 'Aucune idée de sortie pour le moment.',
+    1 => '1 idée pour vos prochaines sorties.',
+    _ => '$count idées pour vos prochaines sorties.',
+  };
+  static const String favoritesEmpty =
+      "Touchez le cœur d'un événement pour le retrouver ici.";
+  static const String favoritesNoteTitle = 'Vos envies, au même endroit.';
+  static const String favoritesNoteMessage =
+      'Gardez vos prochaines sorties à portée de main.';
+  static String withCount(String label, int count) => '$label ($count)';
+
+  // Mes billets
+  static const String myTicketsTitle = 'Mes billets';
+  static const String myTicketsSubtitle = 'Vos prochains grands moments.';
+  static const String upcomingTab = 'À venir';
+  static const String pastTab = 'Passés';
+  static const String confirmed = 'CONFIRMÉ';
+  static const String viewTicket = 'Voir le billet';
+  static String bookingTickets(int count, String name) =>
+      '${ticketCount(count)} $name';
+  static const String noUpcomingTickets =
+      "Aucun billet à venir. Trouvez votre prochaine sortie sur l'accueil.";
+  static const String noPastTickets = 'Aucun billet passé.';
+  static const String dayJTitle = 'Le jour J, tout est prêt.';
+  static const String dayJNoteTitle = 'Votre billet, toujours avec vous.';
+  static const String dayJNoteMessage =
+      'Retrouvez le QR code sur la page de votre billet.';
+
+  // Profil
+  static const String profileTitle = 'Mon profil';
+  static const String memberIdentity = 'Identité du membre';
+  static const String statFavorites = 'Favoris';
+  static String statUpcoming(int count) =>
+      count > 1 ? 'Billets à venir' : 'Billet à venir';
+  static const String statPast = 'Sorties passées';
+  static const String myAccount = 'MON COMPTE';
+  static const String personalInfo = 'Informations personnelles';
+  static const String paymentMethods = 'Moyens de paiement';
+  static const String notificationsOn = 'Activées';
+  static const String needHelp = "BESOIN D'UN COUP DE MAIN ?";
+  static const String helpSupport = 'Aide et assistance';
+  static const String logout = 'Se déconnecter';
+
   // Onglets
   static const String tabHome = 'Accueil';
   static const String tabFavorites = 'Favoris';
   static const String tabTickets = 'Billets';
   static const String tabProfile = 'Profil';
-  static const String comingSoon = 'Bientôt disponible';
 
   // Prix et dates
   static const String currency = 'F CFA';

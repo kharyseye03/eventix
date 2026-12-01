@@ -5,11 +5,11 @@ abstract final class AppAssets {
   /// Logo blanc et doré sur fond transparent.
   static const String logo = '$_images/Logo.png';
 
-  /// Photo de concert avec le ticket intégré (onboarding).
-  static const String onboardingHero = '$_images/ob1.png';
+  /// Photo de concert haute avec le ticket intégré (onboarding), coupée sous le ticket.
+  static const String onboardingHero = '$_images/ob1_tall.jpg';
 
-  /// Même photo sans ticket (connexion et code SMS).
-  static const String authHero = '$_images/ob3.jpeg';
+  /// Même photo haute sans ticket (connexion et code SMS).
+  static const String authHero = '$_images/ob3_tall.jpg';
 
   // shortcut: photos libres de droits pour les événements fictifs,
   // à remplacer par les images envoyées par l'API

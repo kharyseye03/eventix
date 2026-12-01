@@ -12,5 +12,6 @@ String formatPrice(int amount) {
 }
 
 /// « Dès 2 000 F CFA », ou « Entrée gratuite » si [amount] est null.
-String formatPriceFrom(int? amount) =>
-    amount == null ? AppStrings.freeEntry : AppStrings.priceFrom(formatPrice(amount));
+String formatPriceFrom(int? amount) => amount == null
+    ? AppStrings.freeEntry
+    : AppStrings.priceFrom(formatPrice(amount));

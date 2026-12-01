@@ -14,7 +14,6 @@ class OnboardingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return HeroLayout(
       image: AppAssets.onboardingHero,
-      heroFraction: AppDimens.onboardingHeroFraction,
       content: const Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

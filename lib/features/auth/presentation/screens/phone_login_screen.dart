@@ -7,7 +7,7 @@ import '../../../../shared/formatters/senegal_phone_formatter.dart';
 import '../../../../shared/widgets/fade_slide_in.dart';
 import '../../../../shared/widgets/hero_layout.dart';
 import '../../../../shared/widgets/primary_button.dart';
-import '../widgets/phone_field.dart';
+import '../../../../shared/widgets/phone_field.dart';
 
 class PhoneLoginScreen extends StatefulWidget {
   const PhoneLoginScreen({super.key});
@@ -30,7 +30,6 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
   Widget build(BuildContext context) {
     return HeroLayout(
       image: AppAssets.authHero,
-      heroFraction: AppDimens.authHeroFraction,
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

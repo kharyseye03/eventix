@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/constants/constants.dart';
-import '../../../../shared/formatters/date_formatter.dart';
 import '../../../../shared/formatters/price_formatter.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../data/models/event.dart';
+import 'date_badge.dart';
 import 'favorite_button.dart';
 
 /// Grande carte de « À ne pas manquer » : photo plein cadre, infos en bas.
@@ -22,6 +22,20 @@ class FeaturedEventCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Fin liseré clair autour de la carte, comme sur la maquette
+    return Container(
+      foregroundDecoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppDimens.radiusL),
+        border: Border.all(
+          color: AppColors.cardBorder,
+          width: AppDimens.borderWidth,
+        ),
+      ),
+      child: _content(),
+    );
+  }
+
+  Widget _content() {
     return ClipRRect(
       borderRadius: BorderRadius.circular(AppDimens.radiusL),
       child: Stack(
@@ -52,7 +66,7 @@ class FeaturedEventCard extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _DateBadge(date: event.date),
+                    DateBadge(date: event.date),
                     const Spacer(),
                     FavoriteButton(eventId: event.id),
                   ],
@@ -94,37 +108,13 @@ class FeaturedEventCard extends StatelessWidget {
                       label: AppStrings.book,
                       onPressed: onTap,
                       compact: true,
+                      icon: Icons.chevron_right_rounded,
                     ),
                   ],
                 ),
               ],
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _DateBadge extends StatelessWidget {
-  const _DateBadge({required this.date});
-
-  final DateTime date;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: AppDimens.dateBadge,
-      height: AppDimens.dateBadge,
-      decoration: BoxDecoration(
-        color: AppColors.badge,
-        borderRadius: BorderRadius.circular(AppDimens.radiusS),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text('${date.day}', style: AppTextStyles.badgeDay),
-          Text(formatMonthShort(date), style: AppTextStyles.badgeMonth),
         ],
       ),
     );

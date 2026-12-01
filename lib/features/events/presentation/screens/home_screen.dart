@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../../../core/router/app_router.dart';
+import '../../../../shared/widgets/accent_icon_box.dart';
 import '../../../../shared/widgets/fade_slide_in.dart';
 import '../../../../shared/widgets/primary_icon_button.dart';
 import '../../../../shared/widgets/section_header.dart';
@@ -31,10 +32,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final events = eventsMock
-        .where((e) => _category == null || e.category == _category)
-        .toList()
-      ..sort((a, b) => a.date.compareTo(b.date));
+    final events =
+        eventsMock
+            .where((e) => _category == null || e.category == _category)
+            .toList()
+          ..sort((a, b) => a.date.compareTo(b.date));
     final featured = events.where((e) => e.featured).toList();
     final upcoming = events.where((e) => !e.featured).toList();
 
@@ -121,12 +123,12 @@ class _HomeScreenState extends State<HomeScreen> {
               SizedBox(height: AppDimens.spaceXs),
               Row(
                 children: [
-                  Icon(
-                    Icons.location_on_rounded,
-                    color: AppColors.primary,
-                    size: AppDimens.iconSize,
+                  AccentIconBox(
+                    icon: Icons.location_on_outlined,
+                    size: AppDimens.infoIconBox,
+                    iconSize: AppDimens.iconSizeSmall,
                   ),
-                  SizedBox(width: AppDimens.spaceXs),
+                  SizedBox(width: AppDimens.spaceS),
                   Flexible(
                     child: Text(
                       AppStrings.homeLocation,
@@ -142,6 +144,7 @@ class _HomeScreenState extends State<HomeScreen> {
         PrimaryIconButton(
           icon: Icons.notifications_none_rounded,
           tooltip: AppStrings.notifications,
+          size: AppDimens.topBarButton,
           onPressed: _notYetAvailable,
         ),
       ],
@@ -153,7 +156,6 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         const Expanded(
           child: TextField(
-            // shortcut: la recherche ne filtre rien pour l'instant, à brancher avec l'API
             style: AppTextStyles.input,
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
@@ -175,24 +177,14 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// Une carte pleine largeur à la fois (maquette), les suivantes en glissant.
   Widget _featuredCarousel(List<Event> featured) {
-    final width =
-        MediaQuery.sizeOf(context).width * AppDimens.featuredCardWidthFactor;
-    // Une seule carte : elle prend toute la largeur, sans aperçu de la suivante
-    final cardWidth = featured.length == 1
-        ? MediaQuery.sizeOf(context).width - 2 * AppDimens.screenPadding
-        : width;
-
     return SizedBox(
       height: AppDimens.featuredCardHeight,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: AppDimens.screenPadding),
+      child: PageView.builder(
         itemCount: featured.length,
-        separatorBuilder: (_, _) => const SizedBox(width: AppDimens.spaceM),
-        itemBuilder: (context, index) => SizedBox(
-          width: cardWidth,
-          child: FeaturedEventCard(
+        itemBuilder: (context, index) => _padded(
+          FeaturedEventCard(
             event: featured[index],
             onTap: () => _openEvent(featured[index]),
           ),

@@ -11,28 +11,39 @@ class PrimaryButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.compact = false,
+    this.icon = Icons.arrow_forward_rounded,
+    this.iconColor = AppColors.accent,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final bool compact;
+  final IconData icon;
+  final Color iconColor;
 
   @override
   Widget build(BuildContext context) {
     final arrow = Opacity(
       opacity: onPressed == null ? AppDimens.disabledOpacity : 1,
       child: compact
-          ? const AccentIconBox(
+          ? AccentIconBox(
+              icon: icon,
+              color: iconColor,
               size: AppDimens.iconBoxSmall,
               iconSize: AppDimens.iconSizeSmall,
             )
-          : const AccentIconBox(),
+          : AccentIconBox(icon: icon, color: iconColor),
     );
 
     if (!compact) {
       return FilledButton(
         onPressed: onPressed,
-        child: Row(children: [Expanded(child: Text(label)), arrow]),
+        child: Row(
+          children: [
+            Expanded(child: Text(label)),
+            arrow,
+          ],
+        ),
       );
     }
 

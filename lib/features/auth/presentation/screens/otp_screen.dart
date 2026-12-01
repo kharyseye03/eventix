@@ -6,6 +6,7 @@ import '../../../../core/router/app_router.dart';
 import '../../../../shared/widgets/fade_slide_in.dart';
 import '../../../../shared/widgets/hero_layout.dart';
 import '../../../../shared/widgets/primary_button.dart';
+import '../../data/session_mock.dart';
 import '../widgets/otp_input.dart';
 import '../widgets/resend_countdown.dart';
 
@@ -27,7 +28,6 @@ class _OtpScreenState extends State<OtpScreen> {
   Widget build(BuildContext context) {
     return HeroLayout(
       image: AppAssets.authHero,
-      heroFraction: AppDimens.authHeroFraction,
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -73,7 +73,10 @@ class _OtpScreenState extends State<OtpScreen> {
           // shortcut: n'importe quel code à 6 chiffres est accepté, brancher l'API de vérification ici.
           // go (et non push) : on ne revient pas à la connexion avec le bouton retour
           onPressed: _code.length == _codeLength
-              ? () => context.go(AppRoutes.home)
+              ? () {
+                  signedInPhone = widget.phone;
+                  context.go(AppRoutes.home);
+                }
               : null,
         ),
       ),

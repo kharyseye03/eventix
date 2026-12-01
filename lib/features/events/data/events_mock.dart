@@ -16,7 +16,7 @@ final List<Event> eventsMock = [
     description:
         'Une scène, des basses et toute une nuit pour vibrer. Retrouvez '
         "l'énergie du live au pied du Monument, entre électro et moments à partager.",
-    priceFrom: 2000,
+    ticketTypes: _tiers(2000),
     featured: true,
   ),
   Event(
@@ -47,7 +47,7 @@ final List<Event> eventsMock = [
     description:
         'Lasers, platines et dancefloor jusqu’au bout de la nuit. '
         'Le rendez-vous du Nouvel An pour ceux qui ne veulent pas s’asseoir.',
-    priceFrom: 5000,
+    ticketTypes: _tiers(5000),
     featured: true,
   ),
   Event(
@@ -63,7 +63,7 @@ final List<Event> eventsMock = [
     description:
         'Saxophone, contrebasse et standards revisités dans le jardin de '
         "l'Institut. Installez-vous, la nuit s'occupe du reste.",
-    priceFrom: 2000,
+    ticketTypes: _tiers(2000),
   ),
   Event(
     id: 'dakar-comedy-club',
@@ -78,7 +78,7 @@ final List<Event> eventsMock = [
     description:
         'Cinq humoristes, un micro et aucune limite. La scène stand-up qui '
         'fait parler tout Dakar revient pour une soirée exceptionnelle.',
-    priceFrom: 3000,
+    ticketTypes: _tiers(3000),
   ),
   Event(
     id: 'nuit-des-percussions',
@@ -93,7 +93,29 @@ final List<Event> eventsMock = [
     description:
         'Tambours, feu et sable chaud : un spectacle de percussions en bord de '
         'mer, à vivre au plus près des artistes.',
-    priceFrom: 1500,
+    ticketTypes: _tiers(1500),
+  ),
+];
+
+/// Mêmes 3 catégories de billets pour chaque événement payant : x1, x2,5, x5.
+List<TicketType> _tiers(int base) => [
+  TicketType(
+    id: 'standard',
+    name: 'Standard',
+    description: "Accès à l'événement · Placement libre",
+    price: base,
+  ),
+  TicketType(
+    id: 'premium',
+    name: 'Premium',
+    description: 'Accès prioritaire · Zone dédiée',
+    price: base * 5 ~/ 2,
+  ),
+  TicketType(
+    id: 'vip',
+    name: 'VIP',
+    description: 'Espace réservé · Expérience privilégiée',
+    price: base * 5,
   ),
 ];
 
