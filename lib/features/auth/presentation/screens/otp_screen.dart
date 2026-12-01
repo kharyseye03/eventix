@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/constants.dart';
+import '../../../../core/router/app_router.dart';
 import '../../../../shared/widgets/fade_slide_in.dart';
 import '../../../../shared/widgets/hero_layout.dart';
 import '../../../../shared/widgets/primary_button.dart';
@@ -68,9 +70,11 @@ class _OtpScreenState extends State<OtpScreen> {
         order: 5,
         child: PrimaryButton(
           label: AppStrings.otpCta,
-          // shortcut: le code n'est pas vérifié et l'accueil n'existe pas encore,
-          // brancher l'API de vérification puis naviguer vers AppRoutes.home
-          onPressed: _code.length == _codeLength ? () {} : null,
+          // shortcut: n'importe quel code à 6 chiffres est accepté, brancher l'API de vérification ici.
+          // go (et non push) : on ne revient pas à la connexion avec le bouton retour
+          onPressed: _code.length == _codeLength
+              ? () => context.go(AppRoutes.home)
+              : null,
         ),
       ),
     );

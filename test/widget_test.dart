@@ -1,6 +1,7 @@
 import 'package:eventix/core/constants/constants.dart';
 import 'package:eventix/features/auth/presentation/screens/otp_screen.dart';
 import 'package:eventix/features/auth/presentation/screens/phone_login_screen.dart';
+import 'package:eventix/features/events/presentation/screens/home_screen.dart';
 import 'package:eventix/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:eventix/main.dart';
 import 'package:flutter/material.dart';
@@ -50,5 +51,20 @@ void main() {
     // Le numéro est affiché avec des espaces insécables
     final phone = '+221 77 123 45 67'.replaceAll(' ', ' ');
     expect(find.text(AppStrings.otpSentTo(phone)), findsOneWidget);
+
+    // Code SMS → accueil
+    await tester.enterText(find.byType(TextField), '248610');
+    await tester.pump();
+    await tester.ensureVisible(find.text(AppStrings.otpCta));
+    await tester.tap(find.text(AppStrings.otpCta));
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeScreen), findsOneWidget);
+
+    // Le filtre « Festivals » masque les concerts
+    expect(find.text('Jazz sous les étoiles'), findsOneWidget);
+    await tester.tap(find.text(AppStrings.categoryFestivals));
+    await tester.pumpAndSettle();
+    expect(find.text('Jazz sous les étoiles'), findsNothing);
+    expect(find.text('Nuit électrique'), findsOneWidget);
   });
 }

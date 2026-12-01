@@ -13,6 +13,8 @@ abstract final class AppDimens {
   // Arrondis
   static const double radiusS = 8;
   static const double radiusM = 14;
+  static const double radiusL = 20;
+  static const double radiusPill = 100;
 
   // Tailles
   static const double buttonHeight = 56;
@@ -25,6 +27,25 @@ abstract final class AppDimens {
   static const double iconSizeSmall = 12;
   static const double dividerHeight = 24;
   static const double otpBoxHeight = 56;
+
+  // Accueil
+  static const double actionButton = 48;
+  static const double chipHeight = 36;
+  static const double featuredCardHeight = 300;
+  /// Largeur de la grande carte par rapport à l'écran : on devine la suivante.
+  static const double featuredCardWidthFactor = 0.86;
+  static const double dateBadge = 48;
+  static const double favoriteButton = 36;
+  static const double thumbWidth = 72;
+  static const double thumbHeight = 88;
+  static const double navPillWidth = 48;
+  static const double navPillHeight = 28;
+
+  // Fiche événement
+  static const double topBarButton = 40;
+  static const double infoIconBox = 22;
+  /// Photo de la fiche : un peu plus large que haute.
+  static const double eventImageAspect = 4 / 3;
 
   /// Opacité des éléments inactifs (bouton d'un formulaire incomplet).
   static const double disabledOpacity = 0.4;
