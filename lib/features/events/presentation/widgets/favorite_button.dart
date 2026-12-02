@@ -34,6 +34,9 @@ class FavoriteButton extends StatelessWidget {
             foregroundColor: AppColors.textPrimary,
             fixedSize: Size.square(size),
             minimumSize: Size.square(size),
+            // Sans marge interne ni zone tactile élargie : le cœur reste centré dans son carré
+            padding: EdgeInsets.zero,
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(AppDimens.radiusS),
             ),

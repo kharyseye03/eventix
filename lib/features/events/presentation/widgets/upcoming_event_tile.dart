@@ -87,42 +87,51 @@ class UpcomingEventTile extends StatelessWidget {
         ),
         const SizedBox(width: AppDimens.spaceM),
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                event.title,
-                style: AppTextStyles.itemTitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: AppDimens.spaceXs),
-              // Favoris : date et lieu sur deux lignes, comme sur la maquette
-              if (withFavorite) ...[
-                Text(formatDayMonth(event.date), style: AppTextStyles.label),
-                Text(
-                  event.venue,
-                  style: AppTextStyles.caption,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ] else
-                Text(
-                  '${formatDayMonth(event.date)} · ${event.venue}',
-                  style: AppTextStyles.caption,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              const SizedBox(height: AppDimens.spaceS),
-              Text(
-                formatPriceFrom(event.priceFrom),
-                style: AppTextStyles.price,
-              ),
-            ],
+          // Favoris : même hauteur que la photo, pour caler le prix en bas,
+          // à la hauteur de la flèche (et le titre en haut, à la hauteur du cœur)
+          child: SizedBox(
+            height: withFavorite ? _thumbHeight : null,
+            child: _texts(),
           ),
         ),
         const SizedBox(width: AppDimens.spaceS),
         trailing,
+      ],
+    );
+  }
+
+  Widget _texts() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          event.title,
+          style: AppTextStyles.itemTitle,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        const SizedBox(height: AppDimens.spaceXs),
+        // Favoris : date et lieu sur deux lignes, comme sur la maquette
+        if (withFavorite) ...[
+          Text(formatDayMonth(event.date), style: AppTextStyles.label),
+          Text(
+            event.venue,
+            style: AppTextStyles.caption,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ] else
+          Text(
+            '${formatDayMonth(event.date)} · ${event.venue}',
+            style: AppTextStyles.caption,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        if (withFavorite)
+          const Spacer()
+        else
+          const SizedBox(height: AppDimens.spaceS),
+        Text(formatPriceFrom(event.priceFrom), style: AppTextStyles.price),
       ],
     );
   }

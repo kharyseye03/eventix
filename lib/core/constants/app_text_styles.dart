@@ -16,6 +16,14 @@ abstract final class AppTextStyles {
     color: AppColors.textPrimary,
   );
 
+  /// Titre des écrans de réservation (« À chacun son expérience. »), sur une ligne.
+  static const TextStyle screenTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 24,
+    fontWeight: FontWeight.w700,
+    color: AppColors.textPrimary,
+  );
+
   /// Titre de section (« À ne pas manquer »).
   static const TextStyle title = TextStyle(
     fontFamily: fontFamily,

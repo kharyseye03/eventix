@@ -57,7 +57,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                     PageHeader(
                       title: AppStrings.favoritesTitle,
                       subtitle: AppStrings.favoritesSubtitle(favorites.length),
-                      icon: Icons.favorite_rounded,
+                      icon: Icons.favorite_border_rounded,
                       iconColor: AppColors.favorite,
                     ),
                   ),

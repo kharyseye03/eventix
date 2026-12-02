@@ -8,6 +8,7 @@ import '../../../../shared/widgets/app_top_bar.dart';
 import '../../../../shared/widgets/bottom_action_bar.dart';
 import '../../../../shared/widgets/fade_slide_in.dart';
 import '../../../../shared/widgets/not_found_screen.dart';
+import '../../../../shared/widgets/one_line_title.dart';
 import '../../../events/data/events_mock.dart';
 import '../../../events/data/models/event.dart';
 import '../widgets/booking_steps.dart';
@@ -69,10 +70,7 @@ class _TicketSelectionScreenState extends State<TicketSelectionScreen> {
             const SizedBox(height: AppDimens.spaceL),
             const FadeSlideIn(
               order: 2,
-              child: Text(
-                AppStrings.ticketsHeadline,
-                style: AppTextStyles.headline,
-              ),
+              child: OneLineTitle(AppStrings.ticketsHeadline),
             ),
             const SizedBox(height: AppDimens.spaceS),
             const FadeSlideIn(

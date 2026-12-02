@@ -10,6 +10,7 @@ import '../../../../shared/widgets/app_top_bar.dart';
 import '../../../../shared/widgets/bottom_action_bar.dart';
 import '../../../../shared/widgets/fade_slide_in.dart';
 import '../../../../shared/widgets/not_found_screen.dart';
+import '../../../../shared/widgets/one_line_title.dart';
 import '../../../../shared/widgets/phone_field.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../../events/data/events_mock.dart';
@@ -79,10 +80,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             const SizedBox(height: AppDimens.spaceL),
             const FadeSlideIn(
               order: 2,
-              child: Text(
-                AppStrings.checkoutHeadline,
-                style: AppTextStyles.headline,
-              ),
+              child: OneLineTitle(AppStrings.checkoutHeadline),
             ),
             const SizedBox(height: AppDimens.spaceM),
             FadeSlideIn(

@@ -48,6 +48,7 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   flutter_native_splash: ^2.4.7
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -108,3 +109,13 @@ flutter_native_splash:
     color: "#0B0D0C"
     image: assets/splash/splash_android12.png
   web: false
+
+# Icône de l'app : fond noir et logo. Régénérer après modification avec
+# dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/launcher/icon.png
+  remove_alpha_ios: true
+  adaptive_icon_background: "#0B0D0C"
+  adaptive_icon_foreground: assets/launcher/icon_foreground.png
